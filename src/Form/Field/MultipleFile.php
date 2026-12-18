@@ -69,10 +69,6 @@ class MultipleFile extends Field
 
         $attributes = [];
 
-        if (!$fieldRules = $this->getRules()) {
-            return false;
-        }
-
         $attributes[$this->column] = $this->label;
 
         list($rules, $input) = $this->hydrateFiles(Arr::get($input, $this->column, []));
@@ -96,7 +92,7 @@ class MultipleFile extends Field
         $rules = $input = [];
 
         foreach ($value as $key => $file) {
-            $rules[$this->column.$key] = $this->getRules();
+            $rules[$this->column.$key] = array_merge($this->getRules(), [new SafeUploadName()]);
             $input[$this->column.$key] = $file;
         }
 

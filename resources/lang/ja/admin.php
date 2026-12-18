@@ -99,4 +99,5 @@ return [
         'filter_placeholder' => 'フィルタ',
     ],
     'menu_titles'           => [],
+    'upload_forbidden'       => ':attribute はアップロードできない種類のファイルです。',
 ];

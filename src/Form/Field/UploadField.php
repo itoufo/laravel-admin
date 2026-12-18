@@ -6,6 +6,7 @@ use Encore\Admin\Form;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 trait UploadField
@@ -403,11 +404,31 @@ trait UploadField
     {
         $this->renameIfExists($file);
 
+        $this->guardStoreName();
+
         if (!is_null($this->storagePermission)) {
             return $this->storage->putFileAs($this->getDirectory(), $file, $this->name, $this->storagePermission);
         }
 
         return $this->storage->putFileAs($this->getDirectory(), $file, $this->name);
+    }
+
+    /**
+     * Refuse to store a file whose name the web server could run or read as config (CVE-2023-24249).
+     *
+     * @throws ValidationException
+     *
+     * @return void
+     */
+    protected function guardStoreName()
+    {
+        if (SafeUploadName::isSafe($this->name)) {
+            return;
+        }
+
+        $message = str_replace(':attribute', $this->label, (new SafeUploadName())->message());
+
+        throw ValidationException::withMessages([$this->column => $message]);
     }
 
     /**

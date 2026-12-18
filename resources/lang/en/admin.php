@@ -104,4 +104,5 @@ return [
     'prev'                   => 'Prev',
     'next'                   => 'Next',
     'quick_create'           => 'Quick create',
+    'upload_forbidden'       => 'The :attribute is not an allowed file type.',
 ];

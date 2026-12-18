@@ -83,9 +83,8 @@ class File extends Field
 
         $rules = $attributes = [];
 
-        if (!$fieldRules = $this->getRules()) {
-            return false;
-        }
+        $fieldRules = $this->getRules();
+        $fieldRules[] = new SafeUploadName();
 
         $rules[$this->column] = $fieldRules;
         $attributes[$this->column] = $this->label;
@@ -125,6 +124,8 @@ class File extends Field
     protected function uploadAndDeleteOriginal(UploadedFile $file)
     {
         $this->renameIfExists($file);
+
+        $this->guardStoreName();
 
         $path = null;
 

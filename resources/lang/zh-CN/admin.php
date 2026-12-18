@@ -103,4 +103,5 @@ return [
     'prev'                   => '上一步',
     'next'                   => '下一步',
     'quick_create'           => '快速创建',
+    'upload_forbidden'       => ':attribute 不是允许上传的文件类型。',
 ];
